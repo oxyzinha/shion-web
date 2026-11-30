@@ -1,11 +1,13 @@
 'use client';
 import {useEffect,useMemo,useState} from 'react';
 import Link from 'next/link';
-import {ArrowUpRight,Search,SlidersHorizontal,UsersRound} from 'lucide-react';
+import {Search,SlidersHorizontal,UsersRound} from 'lucide-react';
+import {CommunityCard} from '@/components/community-card';
 
 export type Community={
  id:string;name:string;description:string;category:string;category_label:string;
  language:string;language_label:string;tags:string[];partner:boolean;match_reason?:string;
+ icon_url?:string|null;banner_url?:string|null;created_at?:string|null;member_count?:number|null;
 };
 export const CATEGORY_LABELS:Record<string,string>={
  jogos:'Jogos',tecnologia:'Tecnologia',roleplay:'Roleplay',
@@ -57,6 +59,14 @@ export function DiscoveryBrowser({communities}:{communities:Community[]}){
    &&(!q||[item.name,item.description,...item.tags].join(' ').toLocaleLowerCase('pt-PT').includes(q))
   );
  },[ranked,search,category,language,partner]);
+ const dated=visible.filter(item=>item.created_at && !Number.isNaN(Date.parse(item.created_at))).sort(
+  (a,b)=>Date.parse(b.created_at||'')-Date.parse(a.created_at||'')
+ );
+ const small=visible.filter(item=>typeof item.member_count==='number' && item.member_count>=0 && item.member_count<100);
+ const renderSection=(heading:string,detail:string,items:Community[])=>items.length>0&&<section className="discovery-featured" aria-label={heading}>
+  <div className="discovery-featured-head"><div><h2>{heading}</h2><p>{detail}</p></div></div>
+  <div className="discovery-grid">{items.slice(0,3).map(item=><CommunityCard key={item.id} item={item} personalized={interests.length>0}/>)}</div>
+ </section>;
  return <div className="discovery-explore">
   <section className="discovery-interest-picker" aria-label="Recomendações por interesses">
    <div className="discovery-interest-heading"><div>
@@ -89,21 +99,19 @@ export function DiscoveryBrowser({communities}:{communities:Community[]}){
    <label className="discovery-partners"><input type="checkbox" checked={partner} onChange={e=>setPartner(e.target.checked)}/> Só parceiros</label>
   </div>
   <p className="discovery-count"><SlidersHorizontal size={14}/>{visible.length} {visible.length===1?'comunidade encontrada':'comunidades encontradas'} · Inscrição voluntária · Sem perfis pessoais</p>
-  {visible.length>0?<div className="discovery-grid">{visible.map((item)=><article className="discovery-card" key={item.id}>
-   <div className="discovery-card-symbol" aria-hidden="true">{item.name.slice(0,1).toUpperCase()}</div>
-   <div className="discovery-card-meta"><span>{item.category_label}</span><span>{item.language_label}</span>{item.partner&&<span>Parceira</span>}</div>
-   <h3><Link href={'/descobrir/'+encodeURIComponent(item.id)}>{item.name}</Link></h3>
-   {interests.length>0&&item.match_reason&&<span className="discovery-match">{item.match_reason}</span>}
-   <p>{item.description}</p>
-   {item.tags.length>0&&<div className="discovery-tags">{item.tags.map(tag=><span key={tag}>{tag}</span>)}</div>}
-   <a className="discovery-join" href={'/api/descobrir/entrar/'+encodeURIComponent(item.id)} target="_blank" rel="noopener noreferrer">
-    Entrar na comunidade <ArrowUpRight size={16}/>
-   </a>
-  </article>)}</div>
+  {visible.length>0&&<div className="discovery-collections">
+   {interests.length>0&&renderSection('À tua medida','Comunidades ordenadas pelos interesses que escolheste.',visible)}
+   {renderSection('Comunidades recentes','Ordenadas por data de registo, quando disponibilizada pela comunidade.',dated)}
+   {renderSection('Pequenas comunidades','Apenas servidores com contagem de membros verificada e inferior a 100.',small)}
+  </div>}
+  <section className="discovery-all" aria-label="Todas as comunidades">
+   {visible.length>0&&<h2>Todas as comunidades</h2>}
+   {visible.length>0?<div className="discovery-grid">{visible.map(item=><CommunityCard key={item.id} item={item} personalized={interests.length>0}/>)}</div>
   :<div className="discovery-empty"><UsersRound size={26}/>
    <h3>{communities.length===0?'As primeiras comunidades estão a chegar':'Não encontrámos resultados com estes filtros'}</h3>
    <p>{communities.length===0?'Os administradores decidem quando querem aparecer no catálogo. Volta a visitar-nos ou adiciona a tua comunidade.':'Experimenta outra categoria, interesse ou pesquisa.'}</p>
    {communities.length>0&&<button type="button" className="button button-outline button-small" onClick={()=>{setSearch('');setCategory('');setLanguage('');setPartner(false);}}>Limpar filtros</button>}
   </div>}
+  </section>
  </div>;
 }
