@@ -356,3 +356,29 @@
 .shayon-faq:last-child{border-bottom:0;padding-bottom:0}
 .shayon-faq h3{font-size:14px;margin:0 0 7px;color:#efcade;line-height:1.4}
 .shayon-faq p{font-size:12px;color:#bca8b8;line-height:1.8;margin:0}
+
+
+/* Shayon Discovery: cards, curated collections and community profile */
+.discovery-collections{display:grid;gap:40px;margin:34px 0 42px}
+.discovery-featured-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:16px}
+.discovery-featured-head h2,.discovery-all>h2{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.03em;margin:0 0 7px}
+.discovery-featured-head p{font-size:13px;color:var(--muted);margin:0}
+.discovery-all{margin:30px 0 55px}
+.discovery-all>h2{margin-bottom:20px}
+.discovery-card-rich{padding:0;overflow:hidden}
+.discovery-card-banner{display:block;height:142px;overflow:hidden;background:linear-gradient(125deg,#4a2840,#201724 60%,#563451);position:relative}
+.discovery-card-banner img{display:block;width:100%;height:100%;object-fit:cover}
+.discovery-card-banner-fallback{display:grid;place-items:center;height:100%;font-size:55px;color:#edb3d2;opacity:.65}
+.discovery-card-content{padding:0 20px 20px}
+.discovery-card-identity{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.discovery-card-rich .discovery-card-symbol{width:53px;height:53px;min-width:53px;display:grid;place-items:center;overflow:hidden;margin-top:-22px;position:relative;border:3px solid #17121b;border-radius:14px;background:#5d3451;font-size:23px}
+.discovery-card-symbol img{width:100%;height:100%;object-fit:cover}
+.discovery-card-rich .discovery-card-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.discovery-card-rich h3{margin:0 0 10px}
+.discovery-card-rich p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:0}
+.discovery-detail-banner{height:clamp(150px,24vw,300px);border-radius:11px;overflow:hidden;background:linear-gradient(135deg,#583249,#281826,#70435f);margin:20px 0 0;display:grid;place-items:center}
+.discovery-detail-banner img{height:100%;width:100%;object-fit:cover}
+.discovery-detail-banner span{font-size:75px;color:#e8a7c7}
+.discovery-detail-avatar{width:76px;height:76px;display:grid;place-items:center;overflow:hidden;border:5px solid #17121b;border-radius:18px;margin-top:-35px;position:relative;font-size:30px;background:#70405b}
+.discovery-detail-description{white-space:pre-line;overflow-wrap:anywhere;line-height:1.75}
+@media(max-width:740px){.discovery-collections{gap:28px}.discovery-card-banner{height:125px}.discovery-card-content{padding:0 16px 17px}}
