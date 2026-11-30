@@ -90,15 +90,36 @@ O site solicita autorização apenas para identificar a conta e os servidores ad
 Imagens oficiais existentes: `public/shion-icon.png` e `public/shion-banner.png`.
 
 
-## Catálogo avançado — apresentação pública
+## Catálogo avançado — apresentação pública (2026-11-30)
 
-A página `/descobrir` apresenta pesquisa por texto, categoria, idioma, parceiros e até três interesses. A página tem agora cartões com banner/ícone opcionais e coleções "À tua medida", "Comunidades recentes" e "Pequenas comunidades".
+O catálogo público em `/descobrir` apresenta pesquisa por nome, categoria, idioma,
+parceiros e até três interesses. Inclui coleções "À tua medida", "Destaques da semana",
+"Comunidades recentes" e "Pequenas comunidades", sempre a partir de dados reais.
 
-- **Dados existentes:** `id`, `name`, `description`, `category`, `category_label`, `language`, `language_label`, `tags`, `partner`, `match_reason`.
-- **Dados opcionais preparados na interface:** `banner_url`, `icon_url` (URLs HTTPS de `cdn.discordapp.com` ou `media.discordapp.net`), `created_at` (data válida) e `member_count` (número real de membros).
-- As coleções por data e dimensão **não aparecem** sem os dados correspondentes na API. O fallback visual usa inicial do nome e fundo Dark Rose, sem apresentar imagens inventadas.
-- O editor existente permite editar visibilidade, categoria, idioma e etiquetas. Para permitir **gravar** banners/logótipos personalizados, é necessário implementar primeiro campos, validação e persistência no backend autenticado. Não adicionar campos editáveis que o backend ignore.
-- A entrada na comunidade continua a usar o endpoint próprio de redirecionamento que contabiliza aberturas agregadas, sem alegar adesões.
-- Não enviar DMs de divulgação sem pedido explícito do destinatário.
+- Cada perfil de servidor pode apresentar nome, descrição, categoria, idioma,
+  etiquetas, ícone, banner e convite verificado.
+- `icon_url` e `banner_url` podem ser configurados no painel autenticado do
+  servidor. O backend aceita apenas URLs HTTPS do CDN Discord
+  (`cdn.discordapp.com` ou `media.discordapp.net`) cuja pasta corresponda ao
+  próprio servidor.
+- Quando não há imagem personalizada, a API pode usar a imagem do próprio
+  servidor recebida do Gateway Discord, apenas se o servidor tiver ativado
+  voluntariamente a listagem. Os dados privados do bot não são publicados.
+- `created_at` é a data da primeira publicação conhecida; a secção recente
+  só aparece quando houver essa data. `member_count` só aparece se existir
+  contagem recente reportada pelo Discord (snapshot até cinco minutos).
+- Os destaques são escolhidos pelo motor de exposição equilibrada, com desempate
+  semanal; não existe compra de posição nem contagem de membros inventada.
+- Desativar a divulgação ou a listagem oculta o perfil e desativa o respetivo
+  link de entrada. O clique é registado de forma agregada; não prova adesão.
+- As recomendações por DM só são enviadas depois de um comando do utilizador,
+  nunca como publicidade automática sem solicitação.
 
-**Validação pendente:** compilar Next.js em ambiente de desenvolvimento, testar o catálogo com API disponível, confirmar imagens, permissões e deploy. Alterações no GitHub por si só não garantem atualização do serviço alojado.
+O backend FastAPI correspondente está versionado em
+[`oxyzinha/Shayon/host`](https://github.com/oxyzinha/Shayon/tree/main/host)
+(repositório privado), e os módulos do bot estão no mesmo repositório.
+
+**Verificação nesta atualização:** testes automáticos do catálogo e do editor
+aprovados, build Next.js 15 validado e publicação do website verificada.
+O catálogo estava sem servidores públicos inscritos no momento da verificação,
+por isso o aspeto com dados reais ainda precisa de uma comunidade opt-in.
