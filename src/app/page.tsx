@@ -19,7 +19,7 @@ export default function Home(){
   <section className="wrap public-essentials">
    <div className="eyebrow">O QUE A SHAYON FAZ</div><h2>O teu universo.<br/><em>Mais perto dos outros.</em></h2>
    <div className="public-benefits">
-    <div><Compass size={21}/><h3>Descobrir</h3><p>Explora servidores públicos de jogos, RP, anime e muitos outros temas.</p></div>
+    <div><Compass size={21}/><h3>Descobrir</h3><p>Explora comunidades por categoria, idioma e até três interesses. A pesquisa reconhece temas com várias palavras e equilibra a exposição entre servidores.</p></div>
     <div><HeartHandshake size={21}/><h3>Divulgar</h3><p>Anúncios em canais parceiros que aceitaram participar, sem spam por DM.</p></div>
     <div><ShieldCheck size={21}/><h3>Gerir</h3><p>Tickets, moderação, cargos, música e estatísticas no painel do servidor.</p></div>
    </div>
