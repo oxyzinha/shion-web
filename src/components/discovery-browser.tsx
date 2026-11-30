@@ -38,7 +38,7 @@ export function DiscoveryBrowser({communities}:{communities:Community[]}){
      const result=await reply.json() as {servers?:Community[]};
      if(!controller.signal.aborted)setRanked(Array.isArray(result.servers)?result.servers:[]);
     })
-    .catch(()=>{if(!controller.signal.aborted)setRecommendationError('As sugestões estão temporariamente indisponíveis.');})
+    .catch(()=>{if(!controller.signal.aborted){setRanked(communities);setRecommendationError('Não foi possível personalizar agora. Estás a ver o catálogo completo.');}})
     .finally(()=>{if(!controller.signal.aborted)setRecommending(false);});
   },180);
   return ()=>{window.clearTimeout(timer);controller.abort();};
@@ -71,7 +71,7 @@ export function DiscoveryBrowser({communities}:{communities:Community[]}){
      className={'discovery-interest-chip '+(interests.includes(key)?'is-selected':'')}
     >{label}</button>)}
    </div>
-   <small>{recommending?'A encontrar combinações...':interests.length>0?'Sugestões ordenadas por afinidade e exposição equilibrada.':'Comunidades ordenadas para repartir melhor a exposição.'}</small>
+   <small>{recommending?'A encontrar combinações...':recommendationError?'Podes continuar a pesquisar e filtrar as comunidades.':interests.length>0?'Sugestões ordenadas por interesses e exposição equilibrada.':'Comunidades ordenadas para repartir melhor a exposição.'}</small>
    {recommendationError&&<p className="discovery-interest-error" role="status">{recommendationError}</p>}
   </section>
   <div className="discovery-filters">
