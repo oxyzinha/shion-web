@@ -6,9 +6,10 @@ import {ArrowRight,ArrowUpRight,Check,ChevronRight,Command,ExternalLink,LockKeyh
 import {inviteTo,SHAYON_INVITE} from '@/lib/links';
 import {OwnerMonitor} from '@/components/owner-monitor';
 import {DiscoveryStats} from '@/components/discovery-stats';
+import {safeDiscordImage} from '@/components/community-card';
 
 type Guild={id:string;name:string;installed:boolean;owner:boolean};
-type FieldKind='bool'|'int'|'text'|'channel'|'role'|'roles'|'choice'|'role_items'|'official_pages';
+type FieldKind='bool'|'int'|'text'|'image_url'|'channel'|'role'|'roles'|'choice'|'role_items'|'official_pages';
 type Field={key:string;label:string;type:FieldKind;description?:string;min?:number;max?:number;options?:string[];channelType?:number};
 type SectionId='divulgacao'|'descoberta'|'moderacao'|'rececao'|'cargos_automaticos'|'cargos_interativos'|'tickets'|'personalidade'|'analytics'|'musica'|'oficial';
 type Section={id:SectionId;title:string;description:string;editable:boolean};
@@ -40,6 +41,8 @@ const FIELDS:Record<SectionId,Field[]>={
   {key:'category',label:'Categoria principal',type:'choice',options:['jogos','tecnologia','roleplay','anime','conversa','arte','musica','outros']},
   {key:'language',label:'Idioma da comunidade',type:'choice',options:['pt-PT','pt-BR','en','es','outro']},
   {key:'tags',label:'Interesses (separados por vírgulas)',type:'text',max:120,description:'Até 120 caracteres. Exemplo: casual, português, amizade.'},
+  {key:'icon_url',label:'Logótipo público do servidor',type:'image_url',max:500,description:'URL HTTPS de imagem Discord: cdn.discordapp.com/icons/ID-DO-SERVIDOR/ficheiro.'},
+  {key:'banner_url',label:'Banner público do servidor',type:'image_url',max:500,description:'URL HTTPS de imagem Discord: cdn.discordapp.com/banners/ID-DO-SERVIDOR/ficheiro.'},
  ],
  moderacao:[
   {key:'spam_ativo',label:'Anti-spam',type:'bool'},
@@ -196,6 +199,7 @@ function FieldEditor({field,value,onChange,options}:{field:Field;value:unknown;o
   {field.description&&<small className="field-help">{field.description}</small>}
   {field.type==='text'&&(field.max||0)>250&&<textarea id={inputId} rows={3} maxLength={field.max} value={String(value??'')} onChange={e=>onChange(e.target.value)}/>}
   {field.type==='text'&&(field.max||0)<=250&&<input id={inputId} type="text" maxLength={field.max} value={String(value??'')} onChange={e=>onChange(e.target.value)}/>}
+  {field.type==='image_url'&&<div className="public-image-editor"><input id={inputId} type="url" maxLength={field.max} value={String(value??'')} placeholder="https://cdn.discordapp.com/..." onChange={e=>onChange(e.target.value)}/>{safeDiscordImage(String(value??''))&&<img src={safeDiscordImage(String(value??''))!} alt={'Pré-visualização: '+field.label} loading="lazy"/>}</div>}
   {field.type==='int'&&<input id={inputId} type="number" min={field.min} max={field.max} value={typeof value==='number'?value:''} onChange={e=>onChange(e.target.value===''?0:Number(e.target.value))}/>}
   {field.type==='choice'&&<select id={inputId} value={String(value??field.options?.[0]??'')} onChange={e=>onChange(e.target.value)}>{field.options?.map(choice=><option key={choice} value={choice}>{DISPLAY[choice]||choice}</option>)}</select>}
   {field.type==='channel'&&<select id={inputId} value={String(value??'')} onChange={e=>onChange(e.target.value)}>
