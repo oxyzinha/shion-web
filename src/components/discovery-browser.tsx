@@ -18,7 +18,7 @@ export const LANGUAGE_LABELS:Record<string,string>={
  'pt-PT':'Português (Portugal)','pt-BR':'Português (Brasil)',
  en:'English',es:'Español',outro:'Outro',
 };
-export function DiscoveryBrowser({communities}:{communities:Community[]}){
+export function DiscoveryBrowser({communities,featured=[]}:{communities:Community[];featured?:string[]}){
  const [search,setSearch]=useState('');
  const [category,setCategory]=useState('');
  const [language,setLanguage]=useState('');
@@ -63,6 +63,7 @@ export function DiscoveryBrowser({communities}:{communities:Community[]}){
   (a,b)=>Date.parse(b.created_at||'')-Date.parse(a.created_at||'')
  );
  const small=visible.filter(item=>typeof item.member_count==='number' && item.member_count>=0 && item.member_count<100);
+ const weekly=featured.map(id=>visible.find(item=>item.id===id)).filter((item):item is Community=>Boolean(item));
  const renderSection=(heading:string,detail:string,items:Community[])=>items.length>0&&<section className="discovery-featured" aria-label={heading}>
   <div className="discovery-featured-head"><div><h2>{heading}</h2><p>{detail}</p></div></div>
   <div className="discovery-grid">{items.slice(0,3).map(item=><CommunityCard key={item.id} item={item} personalized={interests.length>0}/>)}</div>
@@ -100,6 +101,7 @@ export function DiscoveryBrowser({communities}:{communities:Community[]}){
   </div>
   <p className="discovery-count"><SlidersHorizontal size={14}/>{visible.length} {visible.length===1?'comunidade encontrada':'comunidades encontradas'} · Inscrição voluntária · Sem perfis pessoais</p>
   {visible.length>0&&<div className="discovery-collections">
+   {renderSection('Destaques da semana','Seleção baseada na exposição equilibrada das comunidades inscritas.',weekly)}
    {interests.length>0&&renderSection('À tua medida','Comunidades ordenadas pelos interesses que escolheste.',visible)}
    {renderSection('Comunidades recentes','Ordenadas por data de registo, quando disponibilizada pela comunidade.',dated)}
    {renderSection('Pequenas comunidades','Apenas servidores com contagem de membros verificada e inferior a 100.',small)}
