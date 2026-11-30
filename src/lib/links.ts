@@ -7,3 +7,9 @@ export function inviteTo(guildId?:string){
  if(!guildId || !/^[0-9]{16,21}$/.test(guildId))return SHAYON_INVITE;
  return SHAYON_INVITE+'&guild_id='+encodeURIComponent(guildId);
 }
+
+/** Convite para o servidor de suporte/comunidade (não é o convite OAuth do bot). */
+const communityInvite = process.env.NEXT_PUBLIC_SHAYON_DISCORD_SERVER_URL?.trim() || '';
+export const SHAYON_DISCORD_SERVER_URL = /^https:\/\/(?:discord\.gg|discord\.com\/invite)\/[a-zA-Z0-9-]+\/?$/.test(communityInvite)
+ ? communityInvite
+ : null;
