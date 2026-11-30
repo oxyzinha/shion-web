@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {ArrowRight,ArrowUpRight,Headphones,HeartHandshake,ShieldCheck,Compass,Globe2} from 'lucide-react';
-import {SHAYON_INVITE} from '@/lib/links';
+import {SHAYON_INVITE,SHAYON_DISCORD_SERVER_URL} from '@/lib/links';
 export default function Home(){
  return <main className="public-home">
   <section className="wrap public-hero">
@@ -11,6 +11,7 @@ export default function Home(){
     <div className="public-actions">
      <Link href="/descobrir" className="button">Descobrir comunidades <Compass size={17}/></Link>
      <a href={SHAYON_INVITE} target="_blank" rel="noopener noreferrer" className="button button-outline">Adicionar Shayon <ArrowUpRight size={17}/></a>
+     {SHAYON_DISCORD_SERVER_URL&&<a href={SHAYON_DISCORD_SERVER_URL} target="_blank" rel="noopener noreferrer" className="text-link">Discord oficial <ArrowUpRight size={17}/></a>}
     </div>
    </div>
    <div className="public-portrait"><img src="/shion-icon.png" alt="Arte oficial da personagem Shayon" /></div>
