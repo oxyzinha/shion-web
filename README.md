@@ -88,3 +88,17 @@ O código principal é mantido no repositório GitHub. A instalação em contain
 O site solicita autorização apenas para identificar a conta e os servidores administráveis. Cada operação valida novamente as permissões no Discord. A IA generativa, se ativada, processa os textos enviados voluntariamente ao comando `!shayon falar`; o plano gratuito do Groq tem limites. Informar os membros antes de ativar IA externa ou Analytics. A política de privacidade jurídica completa ainda precisa dos dados formais da entidade responsável.
 
 Imagens oficiais existentes: `public/shion-icon.png` e `public/shion-banner.png`.
+
+
+## Catálogo avançado — apresentação pública
+
+A página `/descobrir` apresenta pesquisa por texto, categoria, idioma, parceiros e até três interesses. A página tem agora cartões com banner/ícone opcionais e coleções "À tua medida", "Comunidades recentes" e "Pequenas comunidades".
+
+- **Dados existentes:** `id`, `name`, `description`, `category`, `category_label`, `language`, `language_label`, `tags`, `partner`, `match_reason`.
+- **Dados opcionais preparados na interface:** `banner_url`, `icon_url` (URLs HTTPS de `cdn.discordapp.com` ou `media.discordapp.net`), `created_at` (data válida) e `member_count` (número real de membros).
+- As coleções por data e dimensão **não aparecem** sem os dados correspondentes na API. O fallback visual usa inicial do nome e fundo Dark Rose, sem apresentar imagens inventadas.
+- O editor existente permite editar visibilidade, categoria, idioma e etiquetas. Para permitir **gravar** banners/logótipos personalizados, é necessário implementar primeiro campos, validação e persistência no backend autenticado. Não adicionar campos editáveis que o backend ignore.
+- A entrada na comunidade continua a usar o endpoint próprio de redirecionamento que contabiliza aberturas agregadas, sem alegar adesões.
+- Não enviar DMs de divulgação sem pedido explícito do destinatário.
+
+**Validação pendente:** compilar Next.js em ambiente de desenvolvimento, testar o catálogo com API disponível, confirmar imagens, permissões e deploy. Alterações no GitHub por si só não garantem atualização do serviço alojado.
