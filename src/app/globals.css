@@ -382,3 +382,9 @@
 .discovery-detail-avatar{width:76px;height:76px;display:grid;place-items:center;overflow:hidden;border:5px solid #17121b;border-radius:18px;margin-top:-35px;position:relative;font-size:30px;background:#70405b}
 .discovery-detail-description{white-space:pre-line;overflow-wrap:anywhere;line-height:1.75}
 @media(max-width:740px){.discovery-collections{gap:28px}.discovery-card-banner{height:125px}.discovery-card-content{padding:0 16px 17px}}
+
+
+/* Preview de imagens públicas no editor de cada servidor */
+.public-image-editor{display:grid;gap:12px}
+.public-image-editor input{width:100%;min-width:0}
+.public-image-editor img{display:block;width:min(100%,440px);max-height:180px;object-fit:cover;border:1px solid #68455c;border-radius:10px;background:#1a1420}
