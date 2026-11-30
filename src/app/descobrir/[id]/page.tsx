@@ -3,6 +3,7 @@ import {notFound} from 'next/navigation';
 import type {Metadata} from 'next';
 import {ArrowLeft,ArrowUpRight} from 'lucide-react';
 import type {Community} from '@/components/discovery-browser';
+import {safeDiscordImage} from '@/components/community-card';
 export const dynamic='force-dynamic';
 const UPSTREAM=(process.env.SHAYON_BOT_API_URL||'https://app-582c58dcabe4.factorai.cloud').replace(/\/$/,'');
 async function getCommunity(id:string):Promise<Community|null>{
@@ -22,7 +23,7 @@ export async function generateMetadata({params}:{params:Promise<{id:string}>}):P
   title:community.name+' | Descobrir servidores Discord na Shayon',
   description:community.description,
   alternates:{canonical:'/descobrir/'+id},
-  openGraph:{title:community.name+' · Shayon',description:community.description,type:'website'},
+  openGraph:{title:community.name+' · Shayon',description:community.description,type:'website',...(safeDiscordImage(community.banner_url)?{images:[safeDiscordImage(community.banner_url)!]}:{})},
  };
 }
 export default async function CommunityPage({params}:{params:Promise<{id:string}>}){
@@ -33,10 +34,11 @@ export default async function CommunityPage({params}:{params:Promise<{id:string}
   <Link href="/descobrir" className="text-link"><ArrowLeft size={15}/> Todas as comunidades</Link>
   <section className="discovery-detail-card">
    <div className="eyebrow">SHAYON · COMUNIDADE</div>
-   <div className="discovery-card-symbol">{item.name.slice(0,1).toUpperCase()}</div>
+   <div className="discovery-detail-banner">{safeDiscordImage(item.banner_url)?<img src={safeDiscordImage(item.banner_url)!} alt="" />:<span aria-hidden="true">✦</span>}</div>
+   <div className="discovery-card-symbol discovery-detail-avatar">{safeDiscordImage(item.icon_url)?<img src={safeDiscordImage(item.icon_url)!} alt=""/>:item.name.slice(0,1).toUpperCase()}</div>
    <h1>{item.name}</h1>
    <div className="discovery-card-meta"><span>{item.category_label}</span><span>{item.language_label}</span>{item.partner&&<span>Rede parceira</span>}</div>
-   <p>{item.description}</p>
+   <p className="discovery-detail-description">{item.description}</p>
    <div className="discovery-tags">{item.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
    <a href={'/api/descobrir/entrar/'+encodeURIComponent(item.id)} className="button" target="_blank" rel="noopener noreferrer">
     Entrar no Discord <ArrowUpRight size={17}/>
