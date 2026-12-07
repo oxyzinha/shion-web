@@ -156,3 +156,24 @@ Implementação: `Shayon/host/shayon_partnerships.py` (API/SQLite),
 `src/app/api/dashboard/[...path]/route.ts` (proxy OAuth/CSRF).
 
 Os testes isolados usam SQLite descartável, não a base real.
+
+
+## Assistente de instalação em 3 passos (2026-12-07)
+
+A página `/adicionar` agora inclui um assistente interativo:
+
+1. Convidar a Shayon pelo OAuth de instalação já existente.
+2. Após login Discord, consultar `/api/dashboard/summary` para verificar os
+   servidores onde a conta tem permissões de gestão e onde o bot está instalado.
+   Se ainda não estiver instalado, indicar o convite para o servidor escolhido.
+3. Só depois de detetar a instalação, abrir o painel desse servidor por
+   `/dashboard?guild=ID`. Indicar o comando `!shayon` e as verificações
+   de hierarquia de cargos e permissões de canais.
+
+A verificação do passo 2 confirma a presença do bot e os privilégios
+administrativos da conta através do backend; **não confirma todas as
+permissões efetivas em cada canal**. Estas continuam a ser verificadas
+pelo próprio bot antes das ações de publicação.
+
+O assistente não altera permissões, não instala o bot sem confirmação no Discord
+e não consulta os servidores de outras pessoas sem autenticação.
