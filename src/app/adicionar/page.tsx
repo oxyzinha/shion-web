@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {ArrowUpRight,CheckCircle2,ShieldCheck,Settings2,MessageCircle} from 'lucide-react';
+import {ArrowUpRight,MessageCircle} from 'lucide-react';
 import {SHAYON_INVITE} from '@/lib/links';
 import {OnboardingWizard} from '@/components/onboarding-wizard';
 export const metadata={title:'Adicionar Shayon ao Discord'};
@@ -8,11 +8,7 @@ export default function AddPage(){
  <div className="eyebrow">INSTALAÇÃO OFICIAL</div><h1>Convida a <em>Shayon ♡</em></h1>
  <p>Adiciona a Shayon ao teu servidor e gere as funcionalidades através do site. Sem códigos estranhos, sem contas compradas e sem pedir a permissão Administrador.</p>
  <a className="button" href={SHAYON_INVITE} target="_blank" rel="noopener noreferrer">Adicionar Shayon ao servidor <ArrowUpRight size={17}/></a>
- </section><div className="page-body"><OnboardingWizard/><div className="steps install-steps">
- <div><span className="step-no">01</span><ShieldCheck/><h3>Escolhe o servidor</h3><p>Abre o convite oficial e inicia sessão no Discord. Seleciona um servidor teu ou onde tens permissão <b>Gerir Servidor</b>.</p></div>
- <div><span className="step-no">02</span><CheckCircle2/><h3>Autoriza a Shayon</h3><p>Confirma as permissões pedidas. O bot precisa de gerir cargos, canais, mensagens e voz para usar todos os módulos; não exige Administrador.</p></div>
- <div><span className="step-no">03</span><Settings2/><h3>Abre o painel web</h3><p>Entra com Discord no site, escolhe o servidor e personaliza os módulos. Guarda as alterações no painel de cada servidor.</p></div>
- </div><div className="detail-grid" style={{marginTop:45}}>
+ </section><div className="page-body"><OnboardingWizard/><div className="detail-grid" style={{marginTop:45}}>
  <section className="content-card"><div className="eyebrow">PRIMEIRA CONFIGURAÇÃO</div><h2>Depois de adicionares</h2><p>A configuração é por servidor. Podes começar por uma única funcionalidade e ativar as restantes mais tarde.</p>
  <ol><li>Coloca o cargo da Shayon acima dos cargos que ela vai atribuir.</li>
  <li>No canal de texto, escreve <code>!shayon</code> para abrires o painel do bot.</li>
