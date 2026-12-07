@@ -448,7 +448,11 @@ export default function Dashboard(){
      return <button type="button" className="simple-module-row" key={name} onClick={()=>selectSection(name)}>
       <div><strong>{mod.title}</strong><p>{mod.description}</p></div><ChevronRight size={19}/>
      </button>;
-    })}</div>
+    })}
+    {area==='comunidade'&&<Link href={'/parcerias?guild='+encodeURIComponent(selectedId)} className="simple-module-row">
+     <div><strong>Central de Parcerias</strong><p>Pedidos, aprovações, canais, frequência e histórico de anúncios autorizados.</p></div><ChevronRight size={19}/>
+    </Link>}
+    </div>
    </>}
    {selectedId&&editor&&activeSection&&<section className="simple-settings">
     <div className="simple-settings-intro"><p>As alterações afetam apenas este servidor.</p></div>
