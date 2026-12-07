@@ -427,3 +427,25 @@
 .partner-hub-note{display:flex;align-items:center;gap:8px;margin:20px 0 0}
 @media(max-width:850px){.partner-hub-sections{grid-template-columns:1fr}}
 @media(max-width:640px){.partner-hub{padding:22px 16px;margin:40px 0}.partner-hub-panel{padding:18px}.partner-hub-panel-heading{display:block}.partner-hub-toolbar select{max-width:100%}}
+
+
+/* Three-step verified Discord installation wizard */
+.shayon-onboard{border:1px solid #634259;border-radius:15px;background:linear-gradient(140deg,#211722,#121018 75%);padding:30px;margin:0 0 42px;box-shadow:0 20px 70px #0005}
+.shayon-onboard h2{font-size:clamp(25px,3vw,36px);margin:7px 0 25px}
+.shayon-onboard-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:24px}
+.shayon-onboard-step{display:flex;justify-content:center;align-items:center;gap:9px;border:1px solid #493648;background:#221a25;color:#b29fac;border-radius:8px;padding:12px 8px;font-size:12px}
+.shayon-onboard-step span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid #5b4758;color:#e0aac5}
+.shayon-onboard-step.is-active{border-color:#d78ead;background:#382537;color:#ffe1ee}
+.shayon-onboard-step.is-complete{border-color:#67506a;color:#ddb9cb}
+.shayon-onboard-step:disabled{opacity:.52;cursor:not-allowed}
+.shayon-onboard-body{display:flex;flex-direction:column;align-items:start;gap:13px;border:1px solid #453243;border-radius:10px;padding:28px;background:#1a141c;min-height:290px}
+.shayon-onboard-body>svg{color:#d78ead}
+.shayon-onboard-body h3{margin:0;font-size:23px}
+.shayon-onboard-body p{color:#c0afc0;max-width:740px;font-size:13px;line-height:1.75;margin:0}
+.shayon-onboard-detail{width:100%;display:flex;align-items:start;flex-direction:column;gap:12px;padding:16px;background:#281e2a;border:1px solid #594254;border-radius:9px}
+.shayon-onboard-detail label{font-size:12px;color:#edc0d5;font-weight:600}
+.shayon-onboard-detail select{max-width:490px;width:100%;background:#19121d;border:1px solid #62455c;padding:11px 12px;color:#f8edf3;border-radius:8px}
+.shayon-onboard-verified{display:flex;gap:7px;align-items:center;color:#bce4c5!important}
+.shayon-onboard-error{color:#f4c0d2!important;background:#34232e;padding:10px;border-radius:6px}
+.shayon-onboard-back{background:transparent;border:0;padding:5px 0;color:#dba7c0;font-size:12px}
+@media(max-width:640px){.shayon-onboard{padding:18px 12px}.shayon-onboard-body{padding:20px 15px}.shayon-onboard-progress{gap:4px}.shayon-onboard-step{font-size:10px;gap:4px;padding:9px 3px}.shayon-onboard-step span{width:19px;height:19px}}
