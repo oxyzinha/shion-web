@@ -123,3 +123,36 @@ O backend FastAPI correspondente está versionado em
 aprovados, build Next.js 15 validado e publicação do website verificada.
 O catálogo estava sem servidores públicos inscritos no momento da verificação,
 por isso o aspeto com dados reais ainda precisa de uma comunidade opt-in.
+
+
+## Central de Parcerias (2026-12-07)
+
+A página `/parcerias` inclui uma central autenticada. O acesso utiliza
+o mesmo Discord OAuth2 do dashboard, com verificação de `Gerir Servidor`
+e presença efetiva da Shayon em cada operação.
+
+Fluxo:
+1. O administrador de um servidor com catálogo **opt-in** e divulgação ativa
+   pode solicitar uma parceria a outro servidor que tenha optado por aparecer
+   publicamente. Até 10 pedidos pendentes por servidor; sem duplicados.
+2. O administrador do destino recebe o pedido na sua central, aprova ou
+   recusa. Ao aprovar escolhe um canal real do próprio servidor e a frequência
+   (6, 12, 24, 48, 72 ou 168 horas). O bot reconfirma no envio as permissões
+   para enviar mensagens, anexos e embeds, a inscrição de ambas as comunidades,
+   a validade do convite e a pausa global.
+3. Um envio aceite é registado em `shayon_partnership_deliveries`, permitindo
+   histórico de publicações reais. Há um intervalo mínimo de seis horas entre
+   anúncios para o mesmo destino, incluindo a rede de divulgação anterior.
+4. Qualquer uma das partes pode cancelar uma parceria. O remetente pode voltar
+   a solicitar uma parceria recusada/cancelada após 24 horas.
+
+A central **não** envia DMs publicitárias, não recolhe membros nem promete
+entradas garantidas. A entrega depende da presença do bot nos servidores,
+das permissões do canal e dos convites válidos.
+
+Implementação: `Shayon/host/shayon_partnerships.py` (API/SQLite),
+`Shayon/partnership_delivery.py` (motor assíncrono), componentes
+`src/components/partnership-hub.tsx` e
+`src/app/api/dashboard/[...path]/route.ts` (proxy OAuth/CSRF).
+
+Os testes isolados usam SQLite descartável, não a base real.
